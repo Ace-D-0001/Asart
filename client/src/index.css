@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-bg text-fg min-h-screen overflow-x-hidden;
+  }
+
+  /* Custom subtle architectural scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #FAFAF9;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D4D4D8;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #A1A1AA;
+  }
+}
+
+@layer components {
+  /* Minimalist navigation links with bottom border slide-in */
+  .nav-link {
+    @apply relative text-xs tracking-widest uppercase py-1 text-fg-muted hover:text-fg transition-colors duration-200;
+  }
+  
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background-color: #111111;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  .nav-link.active {
+    @apply text-fg font-medium;
+  }
+
+  /* Architecture editorial heading */
+  .display-title {
+    @apply font-display tracking-tightest leading-none font-normal text-fg;
+  }
+
+  /* Editorial prose styling for project and research long-form texts */
+  .editorial-content {
+    @apply text-base md:text-lg text-fg-muted font-normal leading-relaxed space-y-6;
+  }
+
+  .editorial-content p {
+    @apply leading-editorial text-fg-muted;
+  }
+
+  .editorial-content h3 {
+    @apply font-display text-xl md:text-2xl text-fg font-normal tracking-tight mt-8 mb-3;
+  }
+
+  .editorial-content blockquote {
+    @apply border-l-2 border-fg pl-6 py-2 my-6 italic font-serif text-fg;
+  }
+
+  .editorial-content ul {
+    @apply list-disc list-inside space-y-2 pl-4 text-fg-muted;
+  }
+
+  .editorial-content a {
+    @apply underline underline-offset-4 decoration-border-dark hover:decoration-fg transition-colors;
+  }
+}
+
+/* Image reveal & zoom effects */
+.image-zoom-container {
+  overflow: hidden;
+}
+
+.image-zoom-container img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.image-zoom-container:hover img {
+  transform: scale(1.035);
+}
+
+/* Architectural animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animation-delay-150 {
+  animation-delay: 150ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animation-delay-500 {
+  animation-delay: 500ms;
+}
