@@ -23,7 +23,7 @@ const StudioVideo = React.memo(() => {
       preload="auto"
       poster="/assets/studio-poster.jpg"
       src="/assets/asadullah-studio-loop.mp4"
-      className="w-full h-full object-contain object-center mix-blend-screen brightness-125 contrast-110 opacity-70 md:opacity-65 md:group-hover:opacity-95 transition-all duration-700 ease-out transform scale-[1.16] md:group-hover:scale-[1.2] pointer-events-none select-none"
+      className="w-full h-full object-contain object-center mix-blend-screen opacity-65 md:opacity-55 md:group-hover:opacity-90 transition-all duration-700 ease-out transform scale-[1.42] sm:scale-[1.30] md:scale-[1.18] md:group-hover:scale-[1.22] translate-y-[-2%] pointer-events-none select-none"
     />
   );
 });
@@ -82,11 +82,13 @@ const HomePage = () => {
         tabIndex={0}
         aria-label="Enter Asadullah Architectural Studio Profile"
       >
-        {/* Architectural Studio Loop Background (Inverted White-on-Black Chalk Sketch) */}
-        <div className="absolute inset-x-0 top-5 bottom-9 sm:top-8 sm:bottom-12 md:top-6 md:bottom-10 z-0 pointer-events-none select-none overflow-hidden flex items-center justify-center">
+        {/* Architectural Studio Loop Background (Zoomed, Mobile-Friendly Silver-Line Blueprint) */}
+        <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden flex items-center justify-center">
           <StudioVideo />
-          {/* Soft center radial dark vignette so ASADULLAH stays bold while the studio stays vivid */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_26%_at_50%_50%,rgba(3,3,3,0.68)_0%,rgba(3,3,3,0.22)_55%,transparent_100%)] pointer-events-none" />
+          {/* Gentle top/bottom fade & soft center vignette so ASADULLAH stays crisp while the zoomed studio is clearly watchable */}
+          <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#030303]/85 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#030303]/85 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_26%_at_50%_50%,rgba(3,3,3,0.68)_0%,rgba(3,3,3,0.22)_54%,transparent_100%)] pointer-events-none" />
         </div>
 
         {/* Subtle Architectural Drafting Markers */}
